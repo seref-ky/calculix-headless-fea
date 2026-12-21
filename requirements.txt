@@ -1,0 +1,8 @@
+# Python 3.10+
+numpy>=1.24
+scipy>=1.10
+gmsh>=4.11          # Python module (GPL), pip install gmsh
+pyvista>=0.43       # contour PNGs (VTK, BSD)
+reportlab>=4.0      # PDF report (BSD)
+Pillow>=10.0
+# External, not installed by pip: CalculiX `ccx` 2.22 (GPL). See README.

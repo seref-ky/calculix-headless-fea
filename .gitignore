@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# solver outputs
+examples/sonuc_*/
+examples/*_Report*.pdf
+*.frd
+*.dat
+*.sta
+*.cvg
+*.12d
+job.*
+fem_calisma/
+.env
