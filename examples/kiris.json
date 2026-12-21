@@ -1,0 +1,128 @@
+{
+  "name": "kiris",
+  "title": "Cantilever beam 200x20x20 mm, S235JR, 1 kN tip load",
+  "step": "kiris.step",
+  "material": "S235",
+  "mesh": {
+    "size": 4.0,
+    "convergence": [
+      8.0,
+      2.0
+    ]
+  },
+  "stress_exclude_mm": 20,
+  "fixed": [
+    {
+      "faces": [
+        "x_min"
+      ]
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        "x_max"
+      ],
+      "force": [
+        0,
+        -1000,
+        0
+      ]
+    }
+  ],
+  "output": "sonuc_kiris",
+  "rows": [
+    {
+      "label": "Tip deflection u_max [mm] — Euler-Bernoulli",
+      "label_tr": "Uç sehimi u_max [mm] — Euler-Bernoulli",
+      "ccx": "main.u_max_mm",
+      "analytical": 0.9523809523809523,
+      "ansys": 0.9552347703565921,
+      "digits": 5
+    },
+    {
+      "label": "Tip deflection u_max [mm] — Timoshenko (shear)",
+      "label_tr": "Uç sehimi u_max [mm] — Timoshenko (kayma)",
+      "ccx": "main.u_max_mm",
+      "analytical": 0.9596666666666667,
+      "ansys": 0.9552347703565921,
+      "digits": 5,
+      "note": "Timoshenko shear factor κ = 10(1+ν)/(12+11ν) = 0.8497 (rectangle, Cowper)",
+      "note_tr": "Timoshenko kayma katsayısı κ = 10(1+ν)/(12+11ν) = 0.8497 (dikdörtgen, Cowper)"
+    },
+    {
+      "label": "Peak σvm away from fixed/loaded faces [MPa]",
+      "label_tr": "Sabit/yüklü yüz dışı tepe σvm [MPa]",
+      "ccx": "main.vm_max_away_mpa",
+      "analytical": 150.0,
+      "ansys": 151.04952775530867,
+      "digits": 4,
+      "note": "analytical = nominal root bending stress 6FL/bh² = 150.0 MPa",
+      "note_tr": "analitik = kök eğilme gerilmesi 6FL/bh² = 150.0 MPa"
+    },
+    {
+      "label": "Peak σvm, whole model [MPa]",
+      "label_tr": "Tüm modelde tepe σvm [MPa]",
+      "ccx": "main.vm_max_global_mpa",
+      "analytical": null,
+      "ansys": 154.76106117087915,
+      "digits": 4,
+      "note": "whole-model peak sits at the fixed-end corner (singularity)",
+      "note_tr": "tepe, ankastre köşesinde (tekillik)"
+    },
+    {
+      "label": "Far-field σvm, ≥ 20 mm from fixed/loaded faces [MPa]",
+      "label_tr": "Uzak alan σvm, sabit/yüklü yüzden ≥ 20 mm [MPa]",
+      "ccx": "main.zone.vm_max_mpa",
+      "analytical": 135.0,
+      "ansys": null,
+      "digits": 4,
+      "note": "analytical = 6F(L−20)/bh² = 135.0 MPa; ANSYS run did not record this metric (ANSYS was not re-run)",
+      "note_tr": "analitik = 6F(L−20)/bh² = 135.0 MPa; ANSYS koşusu bu ölçütü kaydetmedi (ANSYS yeniden çalıştırılmadı)"
+    },
+    {
+      "label": "Safety factor Sy/σvm (away from BC faces)",
+      "label_tr": "Emniyet katsayısı Sy/σvm (mesnet dışı)",
+      "ccx": "main.safety_factor_away",
+      "analytical": 1.5666666666666667,
+      "ansys": 1.5557810970497448,
+      "digits": 4,
+      "note": "ANSYS value = Sy / recorded σvm away",
+      "note_tr": "ANSYS değeri = Sy / kayıtlı σvm"
+    },
+    {
+      "label": "Support reaction Fy [N]",
+      "label_tr": "Mesnet tepkisi Fy [N]",
+      "ccx": "main.reaction_n.1",
+      "analytical": 1000.0,
+      "ansys": 1000.0,
+      "digits": 7
+    },
+    {
+      "label": "Equilibrium error [%]",
+      "label_tr": "Denge hatası [%]",
+      "ccx": "main.equilibrium_error_pct",
+      "analytical": null,
+      "ansys": 2.104540657258031e-06,
+      "digits": 3,
+      "delta": false
+    },
+    {
+      "label": "Nodes",
+      "label_tr": "Düğüm sayısı",
+      "ccx": "main.nodes",
+      "analytical": null,
+      "ansys": 11222,
+      "digits": 6
+    },
+    {
+      "label": "Elements (10-node tet)",
+      "label_tr": "Eleman sayısı (10 düğümlü tet)",
+      "ccx": "main.elements",
+      "analytical": null,
+      "ansys": 6481,
+      "digits": 6
+    }
+  ],
+  "title_tr": "Konsol kiriş 200x20x20 mm, S235JR, uçta 1 kN"
+}

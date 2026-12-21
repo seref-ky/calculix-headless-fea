@@ -1,0 +1,120 @@
+{
+  "name": "plaka",
+  "title": "Bolted plate 100x60x10 mm, S235JR, 5 kN on countersink base + gravity",
+  "step": "plaka.step",
+  "material": "S235",
+  "mesh": {
+    "size": 3.0,
+    "convergence": [
+      6.0,
+      1.5
+    ]
+  },
+  "stress_exclude_mm": 10,
+  "fixed": [
+    {
+      "faces": [
+        7,
+        8,
+        9,
+        11
+      ]
+    }
+  ],
+  "loads": [
+    {
+      "faces": [
+        13
+      ],
+      "force": [
+        0,
+        0,
+        -5000
+      ]
+    }
+  ],
+  "gravity": "-Z",
+  "output": "sonuc_plaka",
+  "rows": [
+    {
+      "label": "Max total displacement [mm]",
+      "label_tr": "En büyük toplam yer değiştirme [mm]",
+      "ccx": "main.u_max_mm",
+      "analytical": null,
+      "ansys": 0.022561103136639518,
+      "digits": 5
+    },
+    {
+      "label": "Peak σvm, whole model [MPa]",
+      "label_tr": "Tüm modelde tepe σvm [MPa]",
+      "ccx": "main.vm_max_global_mpa",
+      "analytical": null,
+      "ansys": 127.93295621621387,
+      "digits": 4,
+      "note": "peak at the bolt-hole rim next to the fixed face (constraint singularity)",
+      "note_tr": "tepe, sabit yüzün yanındaki delik kenarında (mesnet tekilliği)"
+    },
+    {
+      "label": "Peak σvm away from fixed/loaded faces [MPa]",
+      "label_tr": "Sabit/yüklü yüz dışı tepe σvm [MPa]",
+      "ccx": "main.vm_max_away_mpa",
+      "analytical": null,
+      "ansys": 95.91442728347775,
+      "digits": 4,
+      "note": "same exclusion rule in both solvers; the peak lands on different nodes next to the constrained rim",
+      "note_tr": "iki çözücüde aynı dışlama kuralı; tepe, mesnet kenarı yanında farklı düğümlere düşüyor"
+    },
+    {
+      "label": "Far-field σvm, ≥ 10 mm from fixed/loaded faces [MPa]",
+      "label_tr": "Uzak alan σvm, sabit/yüklü yüzden ≥ 10 mm [MPa]",
+      "ccx": "main.zone.vm_max_mpa",
+      "analytical": null,
+      "ansys": null,
+      "digits": 4
+    },
+    {
+      "label": "Safety factor Sy/σvm (away from BC faces)",
+      "label_tr": "Emniyet katsayısı Sy/σvm (mesnet dışı)",
+      "ccx": "main.safety_factor_away",
+      "analytical": null,
+      "ansys": 2.4501006434146864,
+      "digits": 4
+    },
+    {
+      "label": "Support reaction Fz [N]",
+      "label_tr": "Mesnet tepkisi Fz [N]",
+      "ccx": "main.reaction_n.2",
+      "analytical": 5003.977340855288,
+      "ansys": 5003.9773,
+      "digits": 7,
+      "note": "analytical = 5000 N + ρ·V_CAD·g = 5003.9773 N (no closed-form stress solution exists for this geometry)",
+      "note_tr": "analitik = 5000 N + ρ·V_CAD·g = 5003.9773 N (bu geometri için kapalı form gerilme çözümü yok)"
+    },
+    {
+      "label": "Equilibrium error [%]",
+      "label_tr": "Denge hatası [%]",
+      "ccx": "main.equilibrium_error_pct",
+      "analytical": null,
+      "ansys": 3.18685471117656e-07,
+      "digits": 3,
+      "delta": false
+    },
+    {
+      "label": "Nodes",
+      "label_tr": "Düğüm sayısı",
+      "ccx": "main.nodes",
+      "analytical": null,
+      "ansys": 23198,
+      "digits": 6
+    },
+    {
+      "label": "Elements (10-node tet)",
+      "label_tr": "Eleman sayısı (10 düğümlü tet)",
+      "ccx": "main.elements",
+      "analytical": null,
+      "ansys": 13336,
+      "digits": 6
+    }
+  ],
+  "title_tr": "Cıvatalı plaka 100x60x10 mm, S235JR, havşa tabanında 5 kN + yer çekimi"
+}
