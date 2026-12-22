@@ -13,3 +13,4 @@ examples/*_Report*.pdf
 job.*
 fem_calisma/
 .env
+.hypothesis/
